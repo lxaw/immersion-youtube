@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Send to Immersion</title>
+  <style>
+    body { width: 270px; margin: 0; padding: 21px; color: #28372f; background: #f8f8f4; font: 14px/1.5 system-ui, sans-serif }
+    header { font-size: 20px; font-weight: 750; letter-spacing: -.8px }
+    header span { color: #bc5d38 }
+    p { margin: 12px 0 0 }
+    footer { font-size: 12px; margin-top: 18px; color: #56675c }
+    button { font: inherit; margin-top: 14px; padding: 7px 12px; border: 0; border-radius: 6px; background: #315b48; color: white; cursor: pointer }
+    button:hover { background: #264336 }
+  </style>
+  <script src="extract.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>immersion<span>.</span></header>
+  <p role="status" id="status">Reading this video’s transcript…</p>
+  <button id="retry" hidden>Try again</button>
+  <footer>The video ID and timestamped lines go to Immersion on this computer.</footer>
+</body>
+</html>

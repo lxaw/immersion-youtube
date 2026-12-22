@@ -1,0 +1,45 @@
+.tone-char[data-tone="1"]{color:#e03131}
+.tone-char[data-tone="2"]{color:#e8830c}
+.tone-char[data-tone="3"]{color:#2f9e44}
+.tone-char[data-tone="4"]{color:#1971c2}
+.word ruby{ruby-align:center}
+.word ruby+ruby{margin-inline-start:1px}
+.word .tone-char{font-weight:700}
+#transcript-panel .cue .cue-text:lang(zh){font-size:19px;line-height:2.15}
+.hide-pinyin .word ruby+ruby{margin-inline-start:0}
+.hide-pinyin .word ruby:hover{position:relative}
+.hide-pinyin .word ruby:hover rt{
+  display:block;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  z-index:3;background:var(--raised);color:var(--ink);border:1px solid var(--line);
+  font:13px var(--font);padding:2px 6px;white-space:nowrap;border-radius:5px;
+}
+.cue-actions{flex:none;display:flex;align-items:center;gap:1px;margin-top:2px}
+.cue-actions .cue-save,.line-toggle{display:grid;place-items:center;width:25px;height:26px;border-radius:5px;color:var(--muted)}
+.line-toggle:hover,.line-toggle:focus-visible,.cue-actions .cue-save:hover{background:var(--raised);color:var(--green)}
+.line-toggle[aria-expanded=true]{color:var(--green)}
+.line-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.line-toggle svg{height:16px;width:16px}
+.cue:has(.line-toggle[aria-expanded=true]):not(.active){background:var(--input);border-color:var(--line)}
+#transcript-panel .cue .cue-text:lang(en){font:15px/1.6 var(--font);padding-top:3px}
+#transcript-panel .cue .line-translation,#current-translation {
+  margin-top:7px;line-height:1.6;font-size:14px;color:var(--secondary);overflow-wrap:anywhere
+}
+.line-language{display:block;font:500 11px/1.5 var(--font);color:var(--green);margin-bottom:2px}
+.line-translation:lang(zh) .translation-text{font:19px/2.15 "PingFang SC",sans-serif}
+.retry-line{color:var(--green);text-decoration:underline}
+.subtitle-strip{position:relative;padding-inline:44px}
+.subtitle-strip:has(#line-toggle:not([hidden])){cursor:pointer}
+#line-toggle{position:absolute;top:14px;right:12px;width:30px;height:30px;background:var(--raised)}
+#current-translation{margin-top:0;font-size:16px}
+#current-translation .line-language{display:none}
+#current-translation:lang(zh) .translation-text{font-size:22px}
+#current-subtitle:lang(en){font:500 clamp(18px,1.5vw,25px)/1.5 var(--font)}
+.cue-body,.cue-actions,.line-toggle{min-width:0}
+@media(max-width:1100px){
+  .cue-actions{flex-direction:column;gap:0}
+  .cue-actions .cue-save,.cue-actions .line-toggle{height:24px}
+}
+@media(max-width:740px){
+  .subtitle-strip{padding-inline:32px}
+  #line-toggle{top:10px;right:5px;width:24px;height:26px}
+}

@@ -1,0 +1,8 @@
+youtube-transcript-api>=1.2,<2
+jieba>=0.42,<1
+pypinyin>=0.55,<1
+playwright>=1.50,<2
+imageio-ffmpeg>=0.6,<1
+ctranslate2==4.9.4
+sentencepiece==0.2.2
+opencc-python-reimplemented==0.1.7

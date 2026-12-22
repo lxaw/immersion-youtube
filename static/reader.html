@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Immersion subtitle reader</title>
+<link rel="icon" href="data:,">
+<style>body {margin:0;background:black} iframe {border:0;display:block}</style>
+<body>
+<script>
+  const video = new URLSearchParams(location.search).get('v');
+  if (/^[a-zA-Z0-9_-]{11}$/.test(video || '')) {
+    const player = document.createElement('iframe');
+    player.allow = 'autoplay';
+    player.width = 1120;
+    player.height = 630;
+    player.src = 'https://www.youtube-nocookie.com/embed/' + video +
+      '?autoplay=1&mute=1&playsinline=1&cc_load_policy=1&cc_lang_pref=zh&rel=0';
+    document.body.append(player);
+  }
+</script>
+</body>
+</html>

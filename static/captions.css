@@ -1,0 +1,28 @@
+#transcript-status{min-height:28px}
+#transcript-status .caption-link{margin-left:auto;font-size:12px;flex:none}
+#transcript-status .recognition-status{flex:1}
+.caption-actions{flex-wrap:wrap;justify-content:flex-end}
+.caption-actions .text-button{font-size:12px;padding:6px 11px}
+#captions-dialog{width:480px;padding:22px 26px;max-height:93dvh}
+#captions-dialog h2{margin:0 0 16px}
+#captions-dialog p,#reader-waiting p,.caption-recovery p{font-size:13px;line-height:1.5;color:var(--muted);margin:4px 0 10px}
+.caption-link,.caption-recovery button{color:var(--green);font-size:12px;font-weight:550;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.caption-link{padding:5px 0}
+#reader-options{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.track-options,.reader-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.track-options{margin:0 0 13px;justify-content:flex-start;column-gap:20px;row-gap:0}
+#choose-media{margin-top:6px}
+#tab-options{margin-top:11px}
+#reader-mode,#pasted-transcript{border:1px solid var(--control-line);border-radius:7px;background:var(--input);padding:8px 10px;color:var(--ink);font:13px var(--font)}
+#pasted-transcript{width:100%;resize:vertical;height:86px;line-height:1.6;margin-bottom:6px}
+#paste-error{font-size:12px;line-height:1.6;color:var(--error);margin:0 0 8px}
+#paste-error:empty{display:none}
+#reader-waiting,.caption-recovery{padding:22px 16px;max-width:360px;margin:auto;text-align:center}
+#reader-waiting button,.caption-recovery button{display:block;margin:8px auto;font-size:12px}
+.reading-indicator{display:block;width:22px;height:22px;border:2px solid var(--control-line);border-top-color:var(--green);border-radius:50%;margin:0 auto 18px;animation:reading 1s infinite linear}
+@keyframes reading{to{transform:rotate(360deg)}}
+@media(max-width:740px){
+  #captions-dialog{padding:22px 18px}
+  .caption-actions .text-button{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.reading-indicator{animation:none}}

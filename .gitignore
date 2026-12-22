@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+data/cedict_ts.u8
+data/*.gz
+.DS_Store
+.server.log
+data/asr/
+data/translation/
+data/ocr/
+data/captions/
+subtitles/
+*.app/

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="YouTube player with Chinese subtitles, pinyin and a Chinese–English dictionary.">
+  <title>Immersion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23235044'/%3E%3Cpath d='M16 9L28 16L16 23Z M9 28H31 M9 32H23' stroke='white' stroke-width='2' fill='white' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/captions.css">
+  <link rel="stylesheet" href="/study.css">
+  <script defer src="/study.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/tab-reader.js"></script>
+  <script defer src="/captions.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="app-title">
+      <svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M12.5 6.5 22 12l-9.5 5.5Z" fill="white" stroke="white" stroke-linejoin="round"/>
+        <path d="M7 21.5h18M7 25h11" stroke="#d5efe5" stroke-width="1.75" stroke-linecap="round"/>
+      </svg>
+      <b>Immersion</b>
+    </div>
+    <nav aria-label="Main">
+      <button class="nav-item active" data-view="watch" aria-pressed="true"><span data-icon="play"></span>Player</button>
+      <button class="nav-item" data-view="vocabulary" aria-pressed="false"><span data-icon="bookmark"></span>Vocabulary<span class="count" id="nav-count">0</span></button>
+      <button class="nav-item" data-view="history" aria-pressed="false"><span data-icon="history"></span>History</button>
+    </nav>
+    <button class="icon-button" id="help-button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><span data-icon="keyboard"></span></button>
+  </header>
+
+  <main>
+    <section id="watch-view" class="view" aria-label="Player">
+      <div class="workspace-top">
+        <form id="video-form" class="video-form">
+          <label class="url-field">
+            <span class="youtube-icon" data-icon="youtube"></span>
+            <input id="video-url" aria-label="YouTube video URL" placeholder="Paste a YouTube link or video ID" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          </label>
+          <button class="primary-button" type="submit">Open</button>
+        </form>
+        <div class="caption-actions">
+          <div id="full-caption-actions">
+            <button class="text-button" id="full-subtitles" hidden title="Read the full video on this Mac, resuming at the first missing section">Full subtitles</button>
+            <button class="text-button" id="save-srt" hidden>Save SRT</button>
+          </div>
+          <button class="text-button" id="caption-options" hidden>Subtitle options</button>
+          <button class="text-button" id="import-button"><span data-icon="upload"></span>Import subtitles</button>
+        </div>
+        <input type="file" id="subtitle-file" accept=".srt,.vtt,.txt" hidden>
+      </div>
+
+      <div class="watch-grid">
+        <div class="video-column">
+          <div class="player-card" id="player-card">
+            <div id="youtube-player"></div>
+            <div class="player-welcome" id="player-welcome">
+              <div class="welcome-content">
+                <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="60" height="44" rx="8"/>
+                  <path d="m27 11 13 7.5L27 26Z" fill="currentColor"/>
+                  <path d="M13 33h18m4 0h16M18 38h28"/>
+                </svg>
+                <h2>No video open</h2>
+                <p>Paste a YouTube link above or select a video from History.</p>
+                <button class="welcome-button" id="sample-button"><span data-icon="transcript"></span>Load sample transcript</button>
+              </div>
+            </div>
+            <div class="player-error" id="player-error" hidden></div>
+          </div>
+          <div class="study-controls">
+            <div class="playback-buttons">
+              <button class="icon-button" id="previous-button" aria-label="Previous subtitle" title="Previous line (,)"><span data-icon="previous"></span></button>
+              <button class="play-button" id="play-button" aria-label="Play" title="Play or pause (Space)"><span data-icon="play"></span></button>
+              <button class="icon-button" id="next-button" aria-label="Next subtitle" title="Next line (.)"><span data-icon="next"></span></button>
+              <span class="control-divider"></span>
+              <button class="icon-button" id="replay-button" aria-label="Replay current subtitle" title="Replay line (R)"><span data-icon="replay"></span></button>
+              <button class="icon-button" id="loop-button" aria-label="Loop current subtitle" title="Loop line" aria-pressed="false"><span data-icon="repeat"></span></button>
+              <span id="time-display">0:00</span>
+            </div>
+            <div class="playback-settings">
+              <select id="playback-rate" aria-label="Playback speed">
+                <option value="0.5">0.5×</option>
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+              </select>
+              <button class="mode-toggle" id="pause-toggle" aria-pressed="false" title="Pause after each line (P)"><span data-icon="pause"></span>Pause per line</button>
+              <button class="mode-toggle" id="listening-toggle" role="switch" aria-checked="false" aria-label="Listening mode" title="Hide or show subtitles (L)"><span data-icon="headphones"></span>Listen only</button>
+            </div>
+          </div>
+          <div class="subtitle-strip" id="subtitle-strip">
+            <div class="subtitle-hint">Click a Chinese word to look it up.</div>
+            <div id="current-subtitle" lang="zh"></div>
+            <button id="line-toggle" class="line-toggle" aria-label="Show line translation" aria-controls="current-translation" aria-expanded="false" hidden></button>
+            <div id="current-translation" class="line-translation" hidden></div>
+          </div>
+          <div class="video-info" id="video-info" hidden>
+            <div class="video-title-line">
+              <span class="pill" id="video-badge"></span>
+              <h2 id="video-title"></h2>
+            </div>
+            <p id="video-author"></p>
+          </div>
+        </div>
+
+        <aside class="study-panel" aria-label="Study tools">
+          <div class="panel-tabs" role="tablist" aria-label="Study tools">
+            <button class="panel-tab active" id="transcript-tab" role="tab" aria-selected="true" aria-controls="transcript-panel">
+              <span data-icon="transcript"></span>Subtitles<span class="count" id="cue-count">0</span>
+            </button>
+            <button class="panel-tab" id="dictionary-tab" role="tab" aria-selected="false" aria-controls="dictionary-panel">
+              <span data-icon="book"></span>Dictionary
+            </button>
+          </div>
+          <div id="transcript-panel" role="tabpanel" aria-labelledby="transcript-tab">
+            <div class="transcript-toolbar">
+              <select id="caption-language" aria-label="Subtitle language"><option value="zh">Mandarin 中文</option></select>
+              <button class="mini-toggle active" id="pinyin-toggle" aria-pressed="true" title="Show pinyin">Pinyin</button>
+              <button class="mini-toggle" id="translation-toggle" aria-pressed="false" title="Show translations for all lines">Bilingual</button>
+              <button class="icon-button small" id="follow-button" aria-label="Follow current subtitle" aria-pressed="true" title="Follow current line"><span data-icon="locate"></span></button>
+            </div>
+            <label class="subtitle-search" id="subtitle-search-field" hidden>
+              <span data-icon="search"></span>
+              <input type="search" id="subtitle-search" placeholder="Find in subtitles" aria-label="Find in subtitles" autocomplete="off" spellcheck="false">
+              <span id="match-count" aria-live="polite"></span>
+            </label>
+            <div class="transcript-status" id="transcript-status"></div>
+            <div class="transcript-list" id="transcript-list"></div>
+            <p id="no-matches" hidden>No matching subtitles.</p>
+            <div class="panel-footer">
+              <span>Click a line to translate</span>
+              <button id="all-shortcuts" title="Keyboard shortcuts (?)">Shortcuts <kbd>?</kbd></button>
+            </div>
+          </div>
+          <div id="dictionary-panel" role="tabpanel" aria-labelledby="dictionary-tab" hidden>
+            <form class="dictionary-search" id="dictionary-form">
+              <span data-icon="search"></span>
+              <input id="dictionary-input" aria-label="Look up a Chinese word" placeholder="Chinese word" autocomplete="off">
+              <button type="submit" aria-label="Search dictionary">↵</button>
+            </form>
+            <div id="dictionary-result" class="dictionary-result">
+              <div class="dictionary-empty">
+                <span data-icon="book"></span>
+                <h3>Chinese–English dictionary</h3>
+                <p>Enter a word above or click a word in the subtitles.</p>
+              </div>
+            </div>
+            <div class="dictionary-credit">Definitions from <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noreferrer">CC-CEDICT ↗</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vocabulary-view" class="view library" hidden>
+      <h1>Vocabulary</h1>
+      <div class="collection-toolbar">
+        <label class="collection-search"><span data-icon="search"></span><input type="search" id="vocabulary-search" placeholder="Search saved words and sentences" aria-label="Search saved vocabulary"></label>
+        <button class="secondary-button" id="export-button"><span data-icon="download"></span>Export for Anki</button>
+      </div>
+      <div class="vocabulary-list" id="vocabulary-list"></div>
+    </section>
+    <section id="history-view" class="view library" hidden>
+      <h1>History</h1>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="captions-dialog" aria-labelledby="captions-heading">
+    <button class="dialog-close icon-button" id="close-captions" aria-label="Close subtitle options">✕</button>
+    <h2 id="captions-heading">Subtitle options</h2>
+    <div id="reader-options">
+      <h3>YouTube captions</h3>
+      <div class="track-options">
+        <button id="direct-track" class="caption-link">Retry YouTube captions</button>
+        <button id="auto-track" class="caption-link">Auto-generated Mandarin</button>
+      </div>
+      <h3>Generate on this Mac</h3>
+      <p>Scan the whole video in a muted player. If YouTube audio is unavailable, choose a matching local file for speech recognition.</p>
+      <div class="reader-controls">
+        <select id="reader-mode" aria-label="Caption source">
+          <option value="auto">Picture and speech</option>
+          <option value="picture">Picture only</option>
+          <option value="speech">Speech only</option>
+        </select>
+        <button class="primary-button" id="read-here">Scan from start</button>
+      </div>
+      <button id="choose-media" class="caption-link" hidden title="Choose a matching local copy of this YouTube video or its audio">From video or audio file…</button>
+      <div id="tab-options" hidden>
+        <p>If the reader stalls, share this Immersion tab in Chrome. Keep the video visible and include tab audio for speech recognition.</p>
+        <button id="use-tab" class="secondary-button">Read this tab</button>
+      </div>
+    </div>
+    <form id="paste-form">
+      <h3>Paste a transcript</h3>
+      <p>On <a id="source-video" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube ↗</a>, expand the description and choose <strong>Show transcript</strong> if available. Copy the lines with timestamps.</p>
+      <textarea id="pasted-transcript" aria-label="Timestamped transcript" rows="5" placeholder="0:00 你好，歡迎回來。&#10;0:04 今天我們來聊音樂。" required></textarea>
+      <div id="paste-error" role="alert"></div>
+      <div class="reader-controls">
+        <button type="button" id="choose-file" class="caption-link">Use SRT, VTT or TXT</button>
+        <button type="submit" class="primary-button">Use transcript</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-heading">
+    <button class="dialog-close icon-button" aria-label="Close shortcuts">✕</button>
+    <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+    <dl>
+      <div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Seek 5 seconds</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>Previous or next line</dt><dd><kbd>,</kbd> <kbd>.</kbd></dd></div>
+      <div><dt>Replay current line</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Pause after each line</dt><dd><kbd>P</kbd></dd></div>
+      <div><dt>Hide or show subtitles</dt><dd><kbd>L</kbd></dd></div>
+      <div><dt>Show shortcuts</dt><dd><kbd>?</kbd></dd></div>
+    </dl>
+  </dialog>
+</body>
+</html>

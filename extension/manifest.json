@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Send to Immersion",
+  "version": "1.0.0",
+  "description": "Open the current YouTube transcript with clickable subtitles in your local Immersion player.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {
+    "default_title": "Send the transcript to Immersion",
+    "default_popup": "popup.html"
+  }
+}
