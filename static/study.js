@@ -102,7 +102,7 @@ const lineObserver=new IntersectionObserver(entries=>{
   for(const {target:row,isIntersecting} of entries){
     if(!row.isConnected || !isIntersecting){visibleLines.delete(row);continue;}
     visibleLines.add(row);
-    if(row.cue && translationOpen(row.cue)) syncLine(row,row.cue);
+    if(row.subtitle && translationOpen(row.subtitle)) syncLine(row,row.subtitle);
   }
 },{root:document.querySelector('#transcript-list')});
 
@@ -128,7 +128,7 @@ function syncLine(container,cue,force=false) {
 }
 
 function refreshTranslations() {
-  for (const row of $$('#transcript-list .cue'))syncLine(row,row.cue);
+  for (const row of $$('#transcript-list .cue'))syncLine(row,row.subtitle);
   renderCurrent();
 }
 

@@ -2,6 +2,7 @@ import json
 import sys
 import threading
 import unittest
+import unittest.mock
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -11,6 +12,13 @@ import server
 
 
 class SubtitleTests(unittest.TestCase):
+    def test_certificates_do_not_depend_on_the_build_mac(self):
+        missing = {'SSL_CERT_FILE': '/nonexistent', 'SSL_CERT_DIR': '/nonexistent'}
+        server.tls_context.cache_clear()
+        self.addCleanup(server.tls_context.cache_clear)
+        with unittest.mock.patch.dict('os.environ', missing):
+            self.assertGreater(server.tls_context().cert_store_stats()['x509_ca'], 50)
+
     def test_youtube_urls_and_untrusted_hosts(self):
         identifier = 'dQw4w9WgXcQ'
         for url in [identifier, 'https://youtu.be/' + identifier + '?t=3',

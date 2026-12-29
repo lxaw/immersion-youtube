@@ -5,6 +5,7 @@ import html
 import json
 import os
 import signal
+import ssl
 import sys
 import re
 import threading
@@ -100,6 +101,13 @@ def segment_hanzi(text):
 
 COMMON_READINGS = {'得':'de', '的':'de', '了':'le', '着':'zhe', '著':'zhe', '么':'me',
                    '嗎':'ma', '吗':'ma', '個':'gè', '个':'gè'}
+
+
+@lru_cache(maxsize=1)
+def tls_context():
+    """Use the bundled certificates. Python's default path only exists on the build Mac."""
+    import certifi
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 @lru_cache(maxsize=16384)
@@ -275,7 +283,7 @@ class Handler(SimpleHTTPRequestHandler):
                 identifier = video_id(value('video'))
                 url = 'https://www.youtube.com/oembed?' + urllib.parse.urlencode({'url': 'https://www.youtube.com/watch?v=' + identifier, 'format': 'json'})
                 try:
-                    with urllib.request.urlopen(url, timeout=12) as response:
+                    with urllib.request.urlopen(url, timeout=12, context=tls_context()) as response:
                         metadata = json.load(response)
                     return self.json_response({key: metadata.get(key, '') for key in ('title', 'author_name', 'thumbnail_url')})
                 except Exception:

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "${0:A:h}"
 python=.venv/bin/python
 if [[ ! -x "$python" ]]; then
-  python3 -m venv .venv
+  "${PYTHON:-python3}" -m venv .venv
 fi
 if ! "$python" -c 'import PyInstaller, jieba, pypinyin, youtube_transcript_api, imageio_ffmpeg, numpy, sherpa_onnx, ctranslate2, sentencepiece, opencc' 2>/dev/null; then
   "$python" -m pip install -r requirements-build.txt
@@ -33,7 +33,7 @@ ffmpeg=$("$python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_ex
   --exclude-module playwright --exclude-module tkinter \
   --add-data "$PWD/static:static" --add-data "$PWD/data/cedict_ts.u8:data" \
   --add-data "$PWD/data/asr/model.int8.onnx:data/asr" --add-data "$PWD/data/asr/tokens.txt:data/asr" \
-  --add-data "$PWD/LICENSE:." --add-data "$PWD/THIRD_PARTY_NOTICES.md:." \
+  --add-data "$PWD/LICENSE:." --add-data "$PWD/THIRD_PARTY_NOTICES.md:." --add-data "$PWD/licenses:licenses" \
   --add-binary "$ffmpeg:imageio_ffmpeg/binaries" \
   --add-binary "$work/read-subtitles:data/ocr" \
   --add-binary "$work/immersion-reader:data/ocr" server.py

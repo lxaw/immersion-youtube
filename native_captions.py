@@ -30,6 +30,8 @@ def scan(job, append):
         begin = max(begin, job.position - .4)
         job.phase = 'Resuming'
         job.stop.wait(min(2 ** stalled, 4))
+    if not job.duration:
+        raise ValueError('YouTube did not start playing this video. Try again or choose a local copy of it.')
     raise ValueError('Playback stopped before the end. Resume or choose a local copy of this video.')
 
 

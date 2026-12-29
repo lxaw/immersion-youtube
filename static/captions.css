@@ -13,7 +13,7 @@
 .track-options{margin:0 0 13px;justify-content:flex-start;column-gap:20px;row-gap:0}
 #choose-media{margin-top:6px}
 #tab-options{margin-top:11px}
-#reader-mode,#pasted-transcript{border:1px solid var(--control-line);border-radius:7px;background:var(--input);padding:8px 10px;color:var(--ink);font:13px var(--font)}
+#reader-mode,#pasted-transcript{border:1px solid var(--control-line);background:var(--input);padding:8px 10px;color:var(--ink);font:13px var(--font)}
 #pasted-transcript{width:100%;resize:vertical;height:86px;line-height:1.6;margin-bottom:6px}
 #paste-error{font-size:12px;line-height:1.6;color:var(--error);margin:0 0 8px}
 #paste-error:empty{display:none}

@@ -25,15 +25,24 @@ final class Receiver:NSObject,WKScriptMessageHandler {
     func userContentController(_ controller:WKUserContentController,didReceive message:WKScriptMessage){
         guard let source=message.frameInfo.request.url,
             source.scheme=="https",source.host=="www.youtube-nocookie.com",
-            source.path=="/embed/"+identifier,
-            let body=message.body as? String,body.utf8.count<2_000_000 else {return}
+            source.path=="/embed/"+identifier else {return}
+        if message.name=="requestPlay" {
+            // WebKit refuses even muted autoplay in some states, such as Low
+            // Power Mode. A script evaluated by the app counts as a user gesture.
+            message.webView?.evaluateJavaScript("document.querySelector('video')?.play().catch(()=>{});0",
+                                                in:message.frameInfo,in:world)
+            return
+        }
+        guard let body=message.body as? String,body.utf8.count<2_000_000 else {return}
         lastUpdate=Date()
         print(body)
         fflush(stdout)
     }
 }
 let receiver=Receiver()
-config.userContentController.add(receiver, contentWorld:world, name:"sendSample")
+for name in ["sendSample","requestPlay"] {
+    config.userContentController.add(receiver, contentWorld:world, name:name)
+}
 let script = #"""
 (() => {
   if(location.origin!=='https://www.youtube-nocookie.com' || location.pathname!=='/embed/\#(identifier)') return;
@@ -42,7 +51,7 @@ let script = #"""
   const canvas=document.createElement('canvas');
   let last=start-.5, first=true, done=false, audio=null, samples=[], audioStart=0;
   let started=false, retries=0, silentPackets=0, heardAudio=false;
-  let lastCorrection=0;
+  let lastCorrection=0, lastPlay=-1000;
   const finish=data=>{done=true;emit(data)};
   // Some videos give the embedded player a complete timed-text file, even
   // when the separate transcript service is unavailable. Only read unsegmented
@@ -128,7 +137,14 @@ let script = #"""
       samples=[];audioStart=v.currentTime;
       return;
     }
-    if(v.paused){v.play().catch(()=>{});return;}
+    if(v.paused){
+      if(performance.now()-lastPlay<500)return;
+      lastPlay=performance.now();
+      v.play().catch(error=>{
+        if(error.name==='NotAllowedError')window.webkit.messageHandlers.requestPlay.postMessage(null);
+      });
+      return;
+    }
     if(t<start-.1 || t-last<.45 || !v.videoWidth)return;
     if(!started){
       started=true;

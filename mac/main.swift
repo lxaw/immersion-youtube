@@ -52,7 +52,7 @@ final class ImmersionApp: NSObject, NSApplicationDelegate, WKNavigationDelegate,
             }
             """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         web = WKWebView(frame: .zero, configuration: config)
-        web.underPageBackgroundColor = NSColor(white: 0.07, alpha: 1)
+        web.underPageBackgroundColor = NSColor(white: 0.04, alpha: 1)
         web.navigationDelegate = self
         web.uiDelegate = self
         web.autoresizingMask = [.width, .height]

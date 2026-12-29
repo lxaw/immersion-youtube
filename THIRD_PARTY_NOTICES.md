@@ -19,12 +19,13 @@ The dictionary source is downloaded unmodified and retains its license and attri
 - Playwright (browser version and tests) — Apache-2.0, https://github.com/microsoft/playwright-python
 - sherpa-onnx — Apache-2.0, https://github.com/k2-fsa/sherpa-onnx
 - NumPy — BSD-3-Clause, https://numpy.org/
+- certifi — MPL-2.0, https://github.com/certifi/python-certifi
 - SenseVoiceSmall by FunAudioLLM — [project](https://github.com/FunAudioLLM/SenseVoice) and [model license](https://huggingface.co/FunAudioLLM/SenseVoiceSmall). The launcher downloads the quantized 2024-07-17 release from sherpa-onnx. Model weights retain their own terms.
 
 - Python — [PSF License](https://docs.python.org/3/license.html)
 - PyInstaller — [GPL with bootloader exception](https://pyinstaller.org/en/stable/license.html)
 - imageio-ffmpeg — [BSD-2-Clause](https://github.com/imageio/imageio-ffmpeg)
-- FFmpeg 7.1 is invoked as a separate executable for local files. The Apple Silicon build supplied by imageio-ffmpeg 0.6.0 reports GPL v2 or later. See [license](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), [FFmpeg source](https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz) and [imageio-ffmpeg builds](https://github.com/imageio/imageio-ffmpeg). Run the bundled executable with `-L` for its license and configuration.
+- FFmpeg 9.0 is invoked as a separate executable for local files. The Apple Silicon build supplied by imageio-ffmpeg 0.8.2 is configured with `--enable-gpl` and includes x264 and x265, so it is distributed under the GNU GPL version 2 or later. The license text is in [licenses/GPL-2.0.txt](licenses/GPL-2.0.txt) and in the app. See the [FFmpeg source](https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz) and the [imageio-ffmpeg builds](https://github.com/imageio/imageio-ffmpeg). Run the bundled executable with `-version` for its full configuration.
 
 ## Offline translation
 

@@ -87,7 +87,7 @@ def check(port, session, process, work, sample):
     require(health['pid'] == process.pid and health['captionReader'], 'Wrong process or backend version.')
     require(health['dictionaryEntries'] > 100000, 'CC-CEDICT data is missing.')
     require(b'id="video-form"' in request(port, '/?desktop=1'), 'Missing desktop workspace.')
-    for asset in ('app.js', 'style.css', 'captions.js', 'captions.css'):
+    for asset in ('app.js', 'style.css', 'captions.js', 'captions.css', 'study.css', 'retro.css'):
         require(request(port, '/' + asset).strip(), f'Missing asset {asset}.')
     entry = request(port, '/api/dictionary?word=' + urllib.parse.quote('古典樂'))
     require(any('classical music' in gloss for item in entry['entries'] for gloss in item['definitions']),

@@ -18,41 +18,39 @@ func draw(side: Int, scale: Int) {
     let base = CGPath(roundedRect: CGRect(x: 98, y: 98, width: 828, height: 828),
                       cornerWidth: 186, cornerHeight: 186, transform: nil)
     c.saveGState()
-    c.setShadow(offset: CGSize(width: 0, height: -13 * ratio), blur: 26 * ratio, color: color(0, 28, 17, 0.28))
+    c.setShadow(offset: CGSize(width: 0, height: -13 * ratio), blur: 26 * ratio, color: color(0, 0, 0, 0.35))
     c.addPath(base)
-    c.setFillColor(color(19, 69, 55))
+    c.setFillColor(color(10, 10, 10))
     c.fillPath()
     c.restoreGState()
     c.addPath(base)
     c.clip()
-    let fill = CGGradient(colorsSpace: rgb, colors: [color(65, 132, 101), color(17, 67, 61)] as CFArray, locations: [0,1])!
-    c.drawLinearGradient(fill, start: CGPoint(x: 240,y: 920), end: CGPoint(x: 760,y: 90), options: [.drawsBeforeStartLocation,.drawsAfterEndLocation])
+    let fill = CGGradient(colorsSpace: rgb, colors: [color(48, 48, 48), color(8, 8, 8)] as CFArray, locations: [0,1])!
+    c.drawLinearGradient(fill, start: CGPoint(x: 512,y: 926), end: CGPoint(x: 512,y: 98), options: [])
 
-    let bubble = CGMutablePath()
-    bubble.addRoundedRect(in: CGRect(x: 202, y: 292, width: 620, height: 480), cornerWidth: 96, cornerHeight: 96)
-    bubble.move(to: CGPoint(x: 320,y: 300))
-    bubble.addLine(to: CGPoint(x: 320,y: 214))
-    bubble.addQuadCurve(to: CGPoint(x: 338,y: 206), control: CGPoint(x: 320,y: 190))
-    bubble.addLine(to: CGPoint(x: 469,y: 300))
-    bubble.closeSubpath()
-    c.addPath(bubble)
-    c.setFillColor(color(248, 249, 235))
-    c.fillPath()
-    c.setFillColor(color(37, 95, 77))
-    c.move(to: CGPoint(x: 457,y: 678))
-    c.addQuadCurve(to: CGPoint(x: 434,y: 666), control: CGPoint(x: 434,y: 691))
-    c.addLine(to: CGPoint(x: 434,y: 485))
-    c.addQuadCurve(to: CGPoint(x: 458,y: 471), control: CGPoint(x: 434,y: 458))
-    c.addLine(to: CGPoint(x: 622,y: 559))
-    c.addQuadCurve(to: CGPoint(x: 622,y: 590), control: CGPoint(x: 648,y: 575))
-    c.closePath()
-    c.fillPath()
-    c.setLineCap(.round)
-    c.setLineWidth(41)
-    c.setStrokeColor(color(37, 95, 77))
-    c.strokeLineSegments(between: [CGPoint(x: 328,y: 395), CGPoint(x: 528,y: 395)])
-    c.setStrokeColor(color(208, 119, 74))
-    c.strokeLineSegments(between: [CGPoint(x: 606,y: 395), CGPoint(x: 696,y: 395)])
+    // Pixel art on a square grid. G is green, W is light gray.
+    let art = ["...GG.......",
+               "...GGGG.....",
+               "...GGGGGG...",
+               "...GGGGGGGG.",
+               "...GGGGGGGG.",
+               "...GGGGGG...",
+               "...GGGG.....",
+               "...GG.......",
+               "............",
+               "GGGGGGGGGGGG",
+               "............",
+               "GGGGGGG.WWWW"]
+    let cell: CGFloat = 46
+    let left = (1024 - cell * 12) / 2, top = (1024 + cell * 12) / 2
+    c.setShouldAntialias(false)
+    for (row, line) in art.enumerated() {
+        for (column, mark) in line.enumerated() where mark != "." {
+            c.setFillColor(mark == "G" ? color(118, 185, 0) : color(230, 230, 230))
+            c.fill(CGRect(x: left + CGFloat(column) * cell, y: top - CGFloat(row + 1) * cell, width: cell, height: cell))
+        }
+    }
+    c.setShouldAntialias(true)
     let suffix = scale == 2 ? "@2x" : ""
     let destination = directory.appendingPathComponent("icon_\(side)x\(side)\(suffix).png")
     let output = CGImageDestinationCreateWithURL(destination as CFURL, "public.png" as CFString, 1, nil)!

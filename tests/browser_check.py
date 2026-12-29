@@ -61,7 +61,7 @@ def check_reader_resume_and_files(page):
     wait_status('Playback stopped')
     assert actions == ['cached', 'direct', 'full']
     assert '20%' in page.locator('#transcript-status').inner_text()
-    assert page.locator('.cue').evaluate("row=>row.cue.text") == '已保存'
+    assert page.locator('.cue').evaluate("row=>row.subtitle.text") == '已保存'
     page.locator('#full-subtitles').click()
     wait_status('auto-generated')
     assert '100%' in page.locator('#transcript-status').inner_text()
@@ -110,6 +110,11 @@ def main():
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless=True)
                 context = browser.new_context(viewport={'width':1440,'height':1050}, device_scale_factor=1)
+                # WebKit elements have a boolean 'cue' property, so it cannot hold a subtitle.
+                context.add_init_script('''Object.defineProperty(HTMLElement.prototype, 'cue', {
+                    get() { return this.hasAttribute('cue'); },
+                    set(value) { this.toggleAttribute('cue', !!value); }
+                });''')
                 page = context.new_page()
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))

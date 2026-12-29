@@ -1,6 +1,36 @@
 # Immersion for Mac
 
-Double-click **Immersion.app** on the Desktop. The app has its own window, menus, video player, dictionary and local subtitle reader. YouTube playback needs an internet connection. The Mac app includes the Python runtime and local models and starts and stops its own service.
+Watch YouTube in Mandarin with clickable subtitles, pinyin, tone colors and a built-in dictionary. If a video has no captions, Immersion reads the Chinese text printed in the picture, on your Mac.
+
+![A Mandarin video playing beside its transcript, with pinyin, tone colors and English translations](screenshots/app-player.png)
+
+## Install
+
+You need an Apple Silicon Mac with macOS 13 or later.
+
+1. Download the zip from [Releases](https://github.com/lxaw/immersion-youtube/releases) and unzip it.
+2. Move **Immersion.app** to **Applications** and open it.
+3. The app is not notarized by Apple, so macOS blocks it the first time. Open **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**. Apple explains this in [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/mh40616/mac).
+
+The download includes the Python runtime, dictionary and local models, so there is nothing else to install. YouTube playback needs an internet connection. To build the app yourself, see [Build and verify](#build-and-verify).
+
+## Features
+
+**Look up any word.** Click a word to pause and see its pinyin, definitions and the sentence it came from.
+
+![The dictionary panel showing a word clicked in the subtitles](screenshots/app-dictionary.png)
+
+**Subtitles for videos without captions.** Immersion scans the video in the background at about four to five times playback speed. The first lines appear within seconds, and you can start watching while it works.
+
+![A scan in progress, with the lines read so far in the transcript](screenshots/app-scan.png)
+
+**Save words and sentences.** Each entry keeps its source sentence and a link back to that moment in the video. Export the list to Anki when you are ready.
+
+![Saved words and sentences in the Vocabulary view](screenshots/app-vocabulary.png)
+
+**Choose where subtitles come from.** Use YouTube captions, a local scan, a recording on your Mac, a pasted transcript or a subtitle file.
+
+![The subtitle options window](screenshots/app-options.png)
 
 ## Watch and study
 
@@ -61,7 +91,9 @@ Vocabulary and history use the Mac app’s WebKit storage. The optional browser 
 
 ## Build and verify
 
-The local build targets the architecture of the build Mac. Use macOS with Xcode Command Line Tools and Python 3.9 or newer. The build uses a virtual environment and downloads the Mandarin speech model, English–Chinese translation models and CC-CEDICT if missing. It signs the result locally. This build has no Apple notarization.
+The local build targets the architecture of the build Mac. Use macOS with Xcode Command Line Tools and Python 3.10 or newer. The build uses a virtual environment and downloads the Mandarin speech model, English–Chinese translation models and CC-CEDICT if missing. It signs the result locally. This build has no Apple notarization.
+
+The app needs macOS 13 when built with Python from [python.org](https://www.python.org/downloads/macos/). Homebrew and pyenv builds of Python can bring libraries that need a newer version. The build then raises the app's minimum macOS version to match and prints it. To choose an interpreter for a new `.venv`, set `PYTHON`, for example `PYTHON=/usr/local/bin/python3.10 ./build-app.sh`.
 
 ```sh
 ./build-app.sh "$HOME/Desktop/Immersion.app"

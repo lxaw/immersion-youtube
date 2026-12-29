@@ -30,6 +30,19 @@ swiftc -module-cache-path "${TMPDIR:-/private/tmp}/immersion-native-swift-cache"
 "$stage/draw-icon" "$stage/Immersion.iconset"
 /usr/bin/iconutil -c icns "$stage/Immersion.iconset" -o "$resources/Immersion.icns"
 /usr/bin/ditto --noextattr --norsrc "$backend" "$resources/backend"
+# A Homebrew or pyenv Python can bring libraries that need a newer macOS than
+# the app declares. Raise the declared minimum instead of crashing on older Macs.
+declared=$(/usr/bin/plutil -extract LSMinimumSystemVersion raw "$contents/Info.plist")
+needed=$(/usr/bin/find "$resources/backend" -type f \( -perm -100 -o -name '*.dylib' -o -name '*.so' \) -print0 |
+  /usr/bin/xargs -0 -n 1 /usr/bin/xcrun vtool -arch "$(/usr/bin/uname -m)" -show-build 2>/dev/null |
+  /usr/bin/awk '$1 == "cmd" {old = $2 == "LC_VERSION_MIN_MACOSX"} $1 == "minos" || (old && $1 == "version") {print $2}' | /usr/bin/sort -V | /usr/bin/tail -1) || true
+if [[ -z "$needed" ]]; then
+  print -u2 "Could not read the macOS version required by the backend."
+  exit 1
+fi
+minimum=$(printf '%s\n' "$declared" "$needed" | /usr/bin/sort -V | /usr/bin/tail -1)
+/usr/bin/plutil -replace LSMinimumSystemVersion -string "$minimum" "$contents/Info.plist"
+print "Requires macOS $minimum or later"
 /usr/bin/codesign --force --sign - --timestamp=none "$stage/Immersion.app"
 /usr/bin/codesign --verify --strict "$stage/Immersion.app"
 if [[ -e "$target" ]]; then

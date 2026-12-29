@@ -123,9 +123,9 @@ function renderTranscript() {
       lineObserver.observe(row);
     }
     row.classList.toggle('active',index===state.active);
-    const previous=row.cue;
+    const previous=row.subtitle;
     if(previous && previous.text===cue.text && previous.start===cue.start && previous.translation===cue.translation)continue;
-    row.cue=cue;
+    row.subtitle=cue;
     const timestamp=formatTime(cue.start);
     row.setAttribute('aria-label','Subtitle at '+timestamp);
     row.innerHTML=`<button class="cue-time" data-seek="${index}" aria-label="Play subtitle at ${timestamp}">${timestamp}</button>
